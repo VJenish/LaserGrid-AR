@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "com.unity.feature.ar": "1.0.0",
+    "com.unity.inputsystem": "1.7.0",
+    "com.unity.netcode.gameobjects": "1.9.1",
+    "com.unity.services.authentication": "3.3.3",
+    "com.unity.services.core": "1.12.5",
+    "com.unity.services.lobby": "1.2.2",
+    "com.unity.services.relay": "1.1.1",
+    "com.unity.textmeshpro": "3.0.9",
+    "com.unity.ugui": "1.0.0",
+    "com.unity.xr.arcore": "5.1.5",
+    "com.unity.xr.arfoundation": "5.1.5",
+    "com.unity.xr.management": "4.5.0",
+    "com.unity.modules.ai": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0"
+  }
+}

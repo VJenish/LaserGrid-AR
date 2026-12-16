@@ -1,0 +1,40 @@
+name: 2. Build LaserGrid AR Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  buildAndroidAPK:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Build Android APK with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
+        with:
+          unityVersion: 2022.3.45f1
+          targetPlatform: Android
+          androidExportType: androidPackage
+          buildName: LaserGridAR
+          buildMethod: LaserGridAR.Editor.LaserGridAutoBuilder.CloudBuildAndroid
+
+      - name: Upload LaserGridAR.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaserGridAR-Android-APK
+          path: build/Android/*.apk
